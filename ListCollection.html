@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Java List Interface Methods</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Georgia, serif;
+      padding: 40px;
+      max-width: 800px;
+      margin: 0 auto;
+      background-color: #fff;
+      color: #1a1a1a;
+      line-height: 1.6;
+    }
+    h1 {
+      text-align: center;
+      font-size: 28px;
+      border-bottom: 3px solid #333;
+      padding-bottom: 15px;
+      margin-bottom: 30px;
+    }
+    h2 {
+      font-size: 20px;
+      background-color: #2c3e50;
+      color: #fff;
+      padding: 10px 15px;
+      margin-top: 30px;
+      margin-bottom: 15px;
+    }
+    h3 {
+      font-size: 16px;
+      font-family: Consolas, monospace;
+      background-color: #ecf0f1;
+      padding: 8px 12px;
+      border-left: 4px solid #3498db;
+      margin-top: 20px;
+      margin-bottom: 10px;
+    }
+    pre {
+      background-color: #1e1e1e;
+      color: #d4d4d4;
+      padding: 15px;
+      border-radius: 5px;
+      font-size: 13px;
+      font-family: Consolas, Monaco, monospace;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      margin-bottom: 15px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+      margin-bottom: 20px;
+      font-size: 14px;
+    }
+    th {
+      background-color: #34495e;
+      color: #fff;
+      padding: 10px;
+      text-align: left;
+      border: 1px solid #2c3e50;
+    }
+    td {
+      padding: 8px 10px;
+      border: 1px solid #bdc3c7;
+      font-family: Consolas, monospace;
+      font-size: 13px;
+    }
+    td.desc {
+      font-family: Georgia, serif;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Java List Interface Methods</h1>
+
+<!-- ADD METHODS -->
+<h2>ADD METHODS</h2>
+
+<h3>boolean add(E e)</h3>
+<p>Appends element to the end of the list.</p>
+<pre>List&lt;String&gt; list = new ArrayList&lt;&gt;();
+boolean added = list.add("A");  // returns true
+// list: [A]</pre>
+
+<h3>void add(int index, E e)</h3>
+<p>Inserts element at specific position. If element already exists at that index, shifts it and subsequent elements to the right.</p>
+<pre>list.add(0, "B");  // returns void
+// list: [B, A]</pre>
+
+<h3>boolean addAll(Collection&lt;E&gt; c)</h3>
+<p>Appends all elements from a collection to the end.</p>
+<pre>List&lt;String&gt; newItems = Arrays.asList("C", "D");
+boolean allAdded = list.addAll(newItems);  // returns true
+// list: [B, A, C, D]</pre>
+
+<h3>boolean addAll(int index, Collection&lt;E&gt; c)</h3>
+<p>Inserts all elements at specified index. Existing elements shift to the right.</p>
+<pre>boolean insertedAll = list.addAll(1, Arrays.asList("X", "Y"));  // returns true
+// list: [B, X, Y, A, C, D]</pre>
+
+<!-- REMOVE METHODS -->
+<h2>REMOVE METHODS</h2>
+
+<h3>E remove(int index)</h3>
+<p>Removes and returns element at specified index. Shifts subsequent elements to the left.</p>
+<pre>String removed = list.remove(0);  // returns "B"
+// list: [X, Y, A, C, D]</pre>
+
+<h3>boolean remove(Object o)</h3>
+<p>Removes the first occurrence of the specified element.</p>
+<pre>boolean wasRemoved = list.remove("X");  // returns true
+// list: [Y, A, C, D]</pre>
+
+<h3>boolean removeAll(Collection&lt;E&gt; c)</h3>
+<p>Removes all elements that match elements in the given collection.</p>
+<pre>boolean removedAll = list.removeAll(Arrays.asList("Y"));  // returns true
+// list: [A, C, D]</pre>
+
+<!-- GET / SET METHODS -->
+<h2>GET / SET METHODS</h2>
+
+<h3>E get(int index)</h3>
+<p>Returns the element at the specified index.</p>
+<pre>String element = list.get(0);  // returns "A"</pre>
+
+<h3>E set(int index, E e)</h3>
+<p>Replaces element at specified index. Returns the old value that was replaced.</p>
+<pre>String oldValue = list.set(0, "Z");  // returns "A" (old value)
+// list: [Z, C, D]</pre>
+
+<!-- SEARCH METHODS -->
+<h2>SEARCH METHODS</h2>
+
+<h3>int indexOf(Object o)</h3>
+<p>Returns the index of the first occurrence (left to right). Returns -1 if not found.</p>
+<pre>int firstIdx = list.indexOf("C");  // returns 1</pre>
+
+<h3>int lastIndexOf(Object o)</h3>
+<p>Returns the index of the last occurrence (searches right to left). Returns -1 if not found.</p>
+<pre>list.add("C");  // list: [Z, C, D, C]
+int lastIdx = list.lastIndexOf("C");  // returns 3</pre>
+
+<!-- SUBLIST METHOD -->
+<h2>SUBLIST METHOD</h2>
+
+<h3>List&lt;E&gt; subList(int from, int to)</h3>
+<p>Returns a view of the portion of the list. <strong>Inclusive of `from`, exclusive of `to`</strong>.</p>
+<pre>List&lt;String&gt; sub = list.subList(1, 3);  // returns [C, D]
+// from index 1 to index 2 (3 is excluded)</pre>
+
+<!-- SIZE / CHECK METHODS -->
+<h2>SIZE / CHECK METHODS</h2>
+
+<h3>int size()</h3>
+<p>Returns the number of elements in the list.</p>
+<pre>int size = list.size();  // returns 4</pre>
+
+<h3>boolean isEmpty()</h3>
+<p>Returns true if the list contains no elements.</p>
+<pre>boolean empty = list.isEmpty();  // returns false</pre>
+
+<h3>boolean contains(Object o)</h3>
+<p>Returns true if the list contains the specified element.</p>
+<pre>boolean has = list.contains("Z");  // returns true</pre>
+
+<h3>boolean containsAll(Collection&lt;E&gt; c)</h3>
+<p>Returns true if the list contains all elements of the specified collection.</p>
+<pre>boolean hasAll = list.containsAll(Arrays.asList("Z", "C"));  // returns true</pre>
+
+<!-- OTHER METHODS -->
+<h2>OTHER METHODS</h2>
+
+<h3>boolean retainAll(Collection&lt;E&gt; c)</h3>
+<p>Retains only elements that are in the specified collection. Removes everything else.</p>
+<pre>list.retainAll(Arrays.asList("Z", "C"));  // returns true
+// list: [Z, C, C]</pre>
+
+<h3>Object[] toArray()</h3>
+<p>Converts the list to an array.</p>
+<pre>Object[] arr = list.toArray();  // returns Object[]</pre>
+
+<h3>boolean equals(Object o)</h3>
+<p>Compares the list with another object for equality.</p>
+<pre>boolean isEqual = list.equals(Arrays.asList("Z", "C", "C"));  // returns true</pre>
+
+<h3>void clear()</h3>
+<p>Removes all elements from the list.</p>
+<pre>list.clear();  // returns void
+// list: []</pre>
+
+<!-- ITERATOR METHODS -->
+<h2>ITERATOR METHODS</h2>
+
+<h3>Iterator&lt;E&gt; iterator()</h3>
+<p>Returns an iterator to traverse elements <strong>forward only</strong>.</p>
+<pre>List&lt;String&gt; list = new ArrayList&lt;&gt;(Arrays.asList("A", "B", "C", "D"));
+Iterator&lt;String&gt; it = list.iterator();
+
+while (it.hasNext()) {
+    String element = it.next();
+    System.out.println(element);
+    
+    // Safe removal during iteration
+    if (element.equals("B")) {
+        it.remove();  // Removes "B" safely
+    }
+}
+// Output: A B C D
+// list after: [A, C, D]</pre>
+
+<p><strong>Iterator Methods:</strong></p>
+<table>
+  <thead>
+    <tr><th>Method</th><th>Return Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>hasNext()</td><td>boolean</td><td class="desc">Returns true if more elements exist</td></tr>
+    <tr><td>next()</td><td>E</td><td class="desc">Returns the next element</td></tr>
+    <tr><td>remove()</td><td>void</td><td class="desc">Removes the last element returned by next()</td></tr>
+  </tbody>
+</table>
+
+<h3>ListIterator&lt;E&gt; listIterator()</h3>
+<p>Returns a list iterator that can traverse <strong>both forward and backward</strong>.</p>
+<pre>List&lt;String&gt; list = new ArrayList&lt;&gt;(Arrays.asList("A", "B", "C"));
+ListIterator&lt;String&gt; listIt = list.listIterator();
+
+// Forward traversal
+System.out.println("Forward:");
+while (listIt.hasNext()) {
+    int idx = listIt.nextIndex();
+    String element = listIt.next();
+    System.out.println("Index " + idx + ": " + element);
+}
+
+// Backward traversal
+System.out.println("Backward:");
+while (listIt.hasPrevious()) {
+    int idx = listIt.previousIndex();
+    String element = listIt.previous();
+    System.out.println("Index " + idx + ": " + element);
+}</pre>
+
+<h3>ListIterator&lt;E&gt; listIterator(int index)</h3>
+<p>Returns a list iterator starting from the specified index.</p>
+<pre>ListIterator&lt;String&gt; listIt = list.listIterator(1);  // Starts from index 1
+// First call to next() returns element at index 1</pre>
+
+<p><strong>ListIterator Methods:</strong></p>
+<table>
+  <thead>
+    <tr><th>Method</th><th>Return Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>hasNext()</td><td>boolean</td><td class="desc">Returns true if more elements exist forward</td></tr>
+    <tr><td>next()</td><td>E</td><td class="desc">Returns the next element</td></tr>
+    <tr><td>hasPrevious()</td><td>boolean</td><td class="desc">Returns true if more elements exist backward</td></tr>
+    <tr><td>previous()</td><td>E</td><td class="desc">Returns the previous element</td></tr>
+    <tr><td>nextIndex()</td><td>int</td><td class="desc">Returns index of element that next() would return</td></tr>
+    <tr><td>previousIndex()</td><td>int</td><td class="desc">Returns index of element that previous() would return</td></tr>
+    <tr><td>remove()</td><td>void</td><td class="desc">Removes the last element returned</td></tr>
+    <tr><td>set(E e)</td><td>void</td><td class="desc">Replaces the last element returned</td></tr>
+    <tr><td>add(E e)</td><td>void</td><td class="desc">Inserts element at current position</td></tr>
+  </tbody>
+</table>
+
+<!-- COMPLETE ITERATOR EXAMPLE -->
+<h2>COMPLETE ITERATOR EXAMPLE</h2>
+<pre>import java.util.*;
+
+public class IteratorExample {
+    public static void main(String[] args) {
+        List&lt;Integer&gt; numbers = new ArrayList&lt;&gt;(Arrays.asList(10, 20, 30, 40, 50));
+        
+        // Using Iterator - Remove even numbers
+        System.out.println("Original: " + numbers);
+        Iterator&lt;Integer&gt; it = numbers.iterator();
+        while (it.hasNext()) {
+            if (it.next() % 20 == 0) {
+                it.remove();
+            }
+        }
+        System.out.println("After removing multiples of 20: " + numbers);
+        // Output: [10, 30, 50]
+        
+        // Using ListIterator - Modify elements
+        List&lt;String&gt; names = new ArrayList&lt;&gt;(Arrays.asList("John", "Jane", "Bob"));
+        ListIterator&lt;String&gt; listIt = names.listIterator();
+        
+        while (listIt.hasNext()) {
+            String name = listIt.next();
+            listIt.set(name.toUpperCase());  // Replace with uppercase
+        }
+        System.out.println("Uppercase names: " + names);
+        // Output: [JOHN, JANE, BOB]
+        
+        // Add element using ListIterator
+        listIt = names.listIterator(1);  // Start at index 1
+        listIt.add("ALICE");  // Inserts before index 1
+        System.out.println("After adding ALICE: " + names);
+        // Output: [JOHN, ALICE, JANE, BOB]
+    }
+}</pre>
+
+<!-- QUICK REFERENCE TABLE -->
+<h2>QUICK REFERENCE TABLE</h2>
+<table>
+  <thead>
+    <tr><th>Method</th><th>Return Type</th><th>Description</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>add(E e)</td><td>boolean</td><td class="desc">Add to end</td></tr>
+    <tr><td>add(int index, E e)</td><td>void</td><td class="desc">Insert at index</td></tr>
+    <tr><td>addAll(Collection&lt;E&gt; c)</td><td>boolean</td><td class="desc">Add all to end</td></tr>
+    <tr><td>addAll(int index, Collection&lt;E&gt; c)</td><td>boolean</td><td class="desc">Insert all at index</td></tr>
+    <tr><td>remove(int index)</td><td>E</td><td class="desc">Remove at index, return element</td></tr>
+    <tr><td>remove(Object o)</td><td>boolean</td><td class="desc">Remove first occurrence</td></tr>
+    <tr><td>removeAll(Collection&lt;E&gt; c)</td><td>boolean</td><td class="desc">Remove all matching</td></tr>
+    <tr><td>get(int index)</td><td>E</td><td class="desc">Get element at index</td></tr>
+    <tr><td>set(int index, E e)</td><td>E</td><td class="desc">Replace, return old value</td></tr>
+    <tr><td>indexOf(Object o)</td><td>int</td><td class="desc">First index of element</td></tr>
+    <tr><td>lastIndexOf(Object o)</td><td>int</td><td class="desc">Last index of element</td></tr>
+    <tr><td>subList(int from, int to)</td><td>List&lt;E&gt;</td><td class="desc">Get portion (from inclusive, to exclusive)</td></tr>
+    <tr><td>size()</td><td>int</td><td class="desc">Number of elements</td></tr>
+    <tr><td>isEmpty()</td><td>boolean</td><td class="desc">Check if empty</td></tr>
+    <tr><td>contains(Object o)</td><td>boolean</td><td class="desc">Check if contains</td></tr>
+    <tr><td>containsAll(Collection&lt;E&gt; c)</td><td>boolean</td><td class="desc">Check if contains all</td></tr>
+    <tr><td>retainAll(Collection&lt;E&gt; c)</td><td>boolean</td><td class="desc">Keep only matching</td></tr>
+    <tr><td>toArray()</td><td>Object[]</td><td class="desc">Convert to array</td></tr>
+    <tr><td>equals(Object o)</td><td>boolean</td><td class="desc">Compare lists</td></tr>
+    <tr><td>clear()</td><td>void</td><td class="desc">Remove all</td></tr>
+    <tr><td>iterator()</td><td>Iterator&lt;E&gt;</td><td class="desc">Forward iterator</td></tr>
+    <tr><td>listIterator()</td><td>ListIterator&lt;E&gt;</td><td class="desc">Bidirectional iterator</td></tr>
+    <tr><td>listIterator(int index)</td><td>ListIterator&lt;E&gt;</td><td class="desc">Iterator from index</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>
